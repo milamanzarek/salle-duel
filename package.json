@@ -1,0 +1,20 @@
+{
+  "name": "salle-duel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "16-bit retro indoor fencing salle duel game supporting standing and wheelchair fencing",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}
