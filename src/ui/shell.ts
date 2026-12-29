@@ -30,7 +30,7 @@ export function mountSalleShell(root: HTMLElement): void {
         </div>
       </header>
 
-      <main class="stage-frame">
+      <main class="stage-frame is-setup" id="stageFrame">
         <div class="canvas-shell" id="canvasShell">
           <canvas id="gameCanvas" aria-label="SALLE DUEL fencing arena"></canvas>
 
@@ -202,7 +202,7 @@ export function mountSalleShell(root: HTMLElement): void {
         </footer>
 
         <section class="touch-pad" id="touchPad" aria-label="Touch controls" hidden>
-          <div class="touch-col">
+          <div class="touch-col touch-col-left">
             <span class="touch-group-label">Line</span>
             <div class="touch-row">
               <button type="button" class="touch-btn" data-tact="high" data-height="high">${EN.touchControls.high}</button>
@@ -215,7 +215,7 @@ export function mountSalleShell(root: HTMLElement): void {
               <button type="button" class="touch-btn touch-move" id="tMoveFwd">${EN.touchControls.forward}</button>
             </div>
           </div>
-          <div class="touch-col">
+          <div class="touch-col touch-col-right">
             <span class="touch-group-label">Strike</span>
             <div class="touch-row touch-row-2">
               <button type="button" class="touch-btn touch-primary" data-tact="attack">${EN.touchControls.attack}</button>
@@ -266,6 +266,7 @@ export function mountSalleShell(root: HTMLElement): void {
   const tMoveFwd = root.querySelector<HTMLButtonElement>('#tMoveFwd')!;
   const tLunge = root.querySelector<HTMLButtonElement>('#tLunge')!;
   const touchPad = root.querySelector<HTMLElement>('#touchPad')!;
+  const stageFrame = root.querySelector<HTMLElement>('#stageFrame')!;
 
   const keycapEls = Array.from(root.querySelectorAll<HTMLElement>('kbd[data-key]'));
   const touchHeightBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-height]'));
@@ -323,7 +324,10 @@ export function mountSalleShell(root: HTMLElement): void {
     btnPause.hidden = inSetup || inResult;
     btnPause.textContent = paused ? EN.resume : EN.pauseButton;
     btnSetup.hidden = inSetup;
-    touchPad.hidden = inSetup || inResult || paused;
+    const hideTouch = inSetup || inResult || paused;
+    touchPad.hidden = hideTouch;
+    stageFrame.classList.toggle('is-setup', inSetup);
+    stageFrame.classList.toggle('has-touch', !hideTouch);
 
     if (inResult) {
       const rival = RIVAL_LADDER[Math.min(state.config.rivalIndex, RIVAL_LADDER.length - 1)];

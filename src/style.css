@@ -171,9 +171,8 @@ body {
 
 .canvas-shell {
   position: relative;
-  width: 100%;
+  width: min(100%, calc((100svh - 150px) * 16 / 9));
   aspect-ratio: 16 / 9;
-  max-height: calc(100svh - 150px);
   margin: 0 auto;
   background: #141d2b;
   border: 2px solid var(--steel);
@@ -584,7 +583,138 @@ kbd.is-pressed {
   }
 }
 
-@media (max-width: 680px) {
+/* Handheld landscape layout (phones rotated sideways): side thumb controls + locked 16:9 center arena, zero scroll! */
+@media (max-height: 540px) and (orientation: landscape) {
+  .salle-app {
+    padding: 4px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+    gap: 5px;
+    min-height: 100svh;
+    max-width: none;
+  }
+  .salle-topbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .brand-mark {
+    height: 16px;
+    width: 8px;
+  }
+  .brand-title {
+    font-size: 0.96rem;
+    letter-spacing: 0.04em;
+  }
+  .brand-badge {
+    display: none;
+  }
+  .topbar-actions .ui-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .controls-dock {
+    display: none;
+  }
+  .stage-frame {
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+  }
+  .stage-frame.has-touch {
+    display: grid;
+    grid-template-columns: minmax(104px, 140px) minmax(0, 1fr) minmax(104px, 140px);
+    grid-template-areas: 'left canvas right';
+    align-items: center;
+    gap: 8px;
+  }
+  .stage-frame.has-touch .canvas-shell {
+    grid-area: canvas;
+    width: min(100%, calc((100svh - 46px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: calc(100svh - 46px);
+  }
+  .stage-frame.has-touch .touch-pad {
+    display: contents;
+  }
+  .stage-frame.has-touch .touch-col-left {
+    grid-area: left;
+  }
+  .stage-frame.has-touch .touch-col-right {
+    grid-area: right;
+  }
+  .touch-col {
+    gap: 4px;
+    justify-content: center;
+  }
+  .touch-group-label {
+    font-size: 0.58rem;
+  }
+  .touch-row {
+    gap: 4px;
+  }
+  .touch-btn {
+    padding: 10px 4px;
+    font-size: 0.72rem;
+    min-height: 40px;
+  }
+  .stage-frame.is-setup .canvas-shell {
+    width: min(100%, calc((100svh - 46px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+  }
+  .setup-overlay {
+    position: fixed;
+    inset: 38px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+    width: auto;
+    height: auto;
+    margin: 0;
+    max-height: calc(100svh - 46px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 12px;
+    gap: 6px;
+    z-index: 15;
+  }
+  .setup-head,
+  .setup-keys-strip {
+    display: none;
+  }
+  .setup-grid {
+    gap: 5px 8px;
+  }
+  .field-group {
+    gap: 2px;
+  }
+  .seg-btn {
+    padding: 4px 8px;
+  }
+  .seg-btn small {
+    display: none;
+  }
+  .rival-summary {
+    min-height: 30px;
+    padding: 4px 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .setup-footer {
+    padding-top: 4px;
+  }
+  .setup-footer .ui-btn-primary {
+    padding: 6px 16px;
+    font-size: 0.84rem;
+  }
+  .result-overlay,
+  .pause-overlay {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    margin: 0;
+  }
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
   .salle-app {
     padding: 8px 10px 12px;
   }
