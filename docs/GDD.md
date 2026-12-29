@@ -1,7 +1,9 @@
-# SALLE DUEL: Game Design Document (v0.1)
+# SALLE DUEL: Game Design Document (v0.1.2)
 
 created_by: Kamilla Gafurzianova + Antigravity
 last_updated_on: 2026-12-28
+
+**Live Links:** [Vercel (Main)](https://salle-duel.vercel.app) · [GitHub Pages (Mirror)](https://milamanzarek.github.io/salle-duel/) · [Repo](https://github.com/milamanzarek/salle-duel) · [Architecture](ARCHITECTURE.md) · [Playtest Guide](PLAYTEST_FEEDBACK_GUIDE.md) · [Agent Guide](../AGENTS.md)
 
 ## Pitch
 
@@ -56,6 +58,7 @@ last_updated_on: 2026-12-28
 
 ## Architecture & Portability
 
-- **Stack:** Vite + TypeScript + HTML5 Canvas (zero runtime dependencies, zero backend).
+- **Stack:** Vite + TypeScript + HTML5 Canvas (zero runtime dependencies, zero backend, zero cookies/tracking).
+- **Responsive UX:** Live `<kbd>` keycap dock on desktop (`1280x720`), symmetrical stacked touch pad in phone portrait (`390x844`), and 3-column Nintendo-Switch-style handheld layout in phone landscape (`740x310`) with mathematically locked `16:9` aspect ratio.
 - **i18n:** English-first dictionary (`src/i18n/en.ts`) ready for RU and TT packs.
-- **Deployment:** `base: './'` for clean hosting on GitHub Pages, Vercel, or any static host.
+- **Deployment:** `base: './'` auto-deployed to both **Vercel** and **GitHub Pages** on pushes to `main` (and itch.io-ready static `dist/` zip). See [ARCHITECTURE.md](ARCHITECTURE.md) for module details and formulas.

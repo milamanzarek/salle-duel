@@ -802,7 +802,7 @@ export function renderSalleScene(
 
   drawCableReels(ctx, state);
 
-  // Left Fencer (Player 1) — clean classic navy/red club trim
+  // Left Fencer (Player 1): clean classic navy/red club trim
   drawFencer(ctx, state.left, state, PALETTE.leftTeam, '#274363', '#2d4766', '#e6bfa0');
 
   // Right Fencer (Ladder Rival or Player 2)
